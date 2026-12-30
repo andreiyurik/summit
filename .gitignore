@@ -1,0 +1,6 @@
+assets/
+work/
+renders/
+__pycache__/
+*.blend
+*.blend1
