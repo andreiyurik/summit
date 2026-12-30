@@ -2,7 +2,7 @@
 
 A 30-second first-person film of a climb along the summit ridge of Everest, as a helmet camera would see it. Built with Python and Blender Cycles; the sound is synthesized. The code was written with Claude Opus 5.6.
 
-![The climb](docs/frames/climb.jpg)
+![One more step towards the summit](docs/frames/summit.jpg)
 
 [Инструкция на русском](docs/README.ru.md)
 
@@ -17,7 +17,11 @@ A 30-second first-person film of a climb along the summit ridge of Everest, as a
 | 23 s | The ice axe bites on the second swing |
 | 27 s | The white tears open. One more step |
 
-![The storm](docs/frames/storm.jpg)
+| | |
+|---|---|
+| ![The climb](docs/frames/climb.jpg) | ![Over the edge](docs/frames/void.jpg) |
+| ![The storm](docs/frames/storm.jpg) | ![Hanging over the drop](docs/frames/edge.jpg) |
+| ![The axe](docs/frames/axe.jpg) | |
 
 ## How it is made
 

@@ -196,6 +196,7 @@ def on_lens(img, t):
     soft = blur(img, 14)
     texture = (0.80 + 0.12 * ICE + 0.13 * GRIT)[..., None] * np.array([0.93, 0.96, 1.0])
     snow = 0.35 * soft + 0.65 * texture * (0.30 + 0.85 * soft.mean())
+    cover = cover * (1 - 0.45 * float(np.interp(t, [19.9, 20.4, 21.4, 22.2], [0, 1, 1, 0], 0, 0)))
     return img * (1 - cover) + np.maximum(snow, img * 0.96) * cover
 
 
@@ -215,7 +216,7 @@ def frame(job):
     toward = np.clip(look @ SUN.astype(np.float32), 0, 1)
     thick, clumps = snowfield(s, t, eye, turn, depth)
     window = float(np.interp(t, [19.5, 20.15, 21.4, 22.2], [0, 1, 1, 0], 0, 0))
-    thick = thick * (1 - 0.88 * window)
+    thick = thick * (1 - 0.96 * window)
     fog = np.minimum(haze, 45000) * (1 - 0.8 * sky) / s["sight"] * np.clip(1 + 0.75 * clumps, 0.15, None)
     veil = blur((1 - np.exp(-(fog + thick))).astype(np.float32), 1.3)
     dense = smoothstep(900, 4, s["sight"])
@@ -237,7 +238,7 @@ def frame(job):
         seen = clear * (sky[py, px] if (px, py) == (int(spot[0]), int(spot[1])) else 0.6)
         color = color + ((0.030 / (r * r + 0.0016) * 0.10 + 0.40 * np.exp(-r / 0.22)) * seen)[..., None] * np.array([1.0, 0.93, 0.82])
     gain = np.interp(t, [0, 12.8, 13.6, 14.4, 25.5, 27.0, 28.2, 30], [1.45, 1.45, 1.70, 1.12, 1.12, 1.75, 1.55, 1.45])
-    gain *= 1 - 0.42 * window
+    gain *= 1 - 0.16 * window
     img = agx(color.astype(np.float32) * gain).astype(np.float32)
 
     img = on_lens(img, t).astype(np.float32)
@@ -245,11 +246,13 @@ def frame(job):
     img[..., 0] = cv2.remap(img[..., 0], xx + nx * k, yy + ny * k, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     img[..., 2] = cv2.remap(img[..., 2], xx - nx * k, yy - ny * k, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     tunnel = np.interp(t, [0, 14, 18, 19.9, 21, 23, 26.5, 28], [0.14, 0.18, 0.32, 0.50, 0.42, 0.34, 0.20, 0.14])
+    tunnel *= 1 - 0.45 * window
     if 17 < t < 26:
         tunnel += 0.07 * np.sin(2 * np.pi * t / 0.53)
     img *= (1 - np.clip(tunnel * R2 ** 1.1, 0, 0.92))[..., None]
     grey = img @ np.array([0.2126, 0.7152, 0.0722], np.float32)
     faded = np.interp(t, [18, 19.9, 22, 26], [1.02, 0.80, 0.84, 1.02])
+    faded += (1.05 - faded) * 0.8 * window
     img = grey[..., None] + (img - grey[..., None]) * faded
     img += (img - blur(img, 1.5)) * 0.65
     grain = np.random.default_rng(n).normal(0, 0.012, (H, W, 1))
