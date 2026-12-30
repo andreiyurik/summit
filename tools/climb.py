@@ -301,6 +301,11 @@ def bake(first, last):
             ob.location, ob.rotation_quaternion, ob.scale = place, turn, size
             for path in ("location", "rotation_quaternion", "scale"):
                 ob.keyframe_insert(path, frame=n)
+    for n in frames:
+        s = story.state(n / story.FPS)
+        for ob in (sleeves[1].ob, gloves[1], *axe_parts):
+            ob.hide_render = s["yaw"] > 24 and s["fallen"] < 0.01
+            ob.keyframe_insert("hide_render", frame=n)
     for parts in legs.values():
         for ob in parts.values():
             for n in frames:
