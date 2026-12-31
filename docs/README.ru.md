@@ -35,6 +35,8 @@ uv run build.py test
 
 ## Устройство
 
+Подробно, со схемой: [архитектура](ARCHITECTURE.ru.md).
+
 `tools/story.py` задаёт движение, взгляд, ветер и дыхание. По нему `climb.py` рендерит кадры, `weather.py` добавляет метель и линзу, `sound.py` делает звук. `landscape.py` строит гору, `gear.py` снаряжение.
 
 Рельеф: Copernicus DEM GLO-30, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA. Текстура камня: Poly Haven, CC0.

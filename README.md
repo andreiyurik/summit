@@ -2,9 +2,11 @@
 
 A 30-second first-person film of a climb along the summit ridge of Everest, as a helmet camera would see it. Built with Python and Blender Cycles; the sound is synthesized. The code was written with Claude Opus 5.6.
 
-![One more step towards the summit](docs/frames/summit.jpg)
+[![Moments from the film, click to watch](docs/preview.webp)](https://github.com/andreiyurik/summit/releases/latest)
 
-[Инструкция на русском](docs/README.ru.md)
+**[Watch the film](https://github.com/andreiyurik/summit/releases/latest/download/summit-1080p.mp4)** (18 MB) · [Full quality](https://github.com/andreiyurik/summit/releases/latest/download/summit-1080p-master.mp4) (345 MB) · [How it is made](docs/ARCHITECTURE.md)
+
+На русском: [запуск](docs/README.ru.md) · [архитектура](docs/ARCHITECTURE.ru.md)
 
 ## What happens
 
@@ -17,11 +19,15 @@ A 30-second first-person film of a climb along the summit ridge of Everest, as a
 | 23 s | The ice axe bites on the second swing |
 | 27 s | The white tears open. One more step |
 
+## Frames from the film
+
 | | |
 |---|---|
-| ![The climb](docs/frames/climb.jpg) | ![Over the edge](docs/frames/void.jpg) |
-| ![The storm](docs/frames/storm.jpg) | ![Hanging over the drop](docs/frames/edge.jpg) |
-| ![The axe](docs/frames/axe.jpg) | |
+| ![The ridge](docs/shots/ridge.jpg) | ![Over the edge](docs/shots/void.jpg) |
+| ![The first gust](docs/shots/gust.jpg) | ![The storm](docs/shots/storm.jpg) |
+| ![The slip](docs/shots/slip.jpg) | ![Hanging over the drop](docs/shots/hanging.jpg) |
+| ![The axe](docs/shots/axe.jpg) | ![The white tears open](docs/shots/clearing.jpg) |
+| ![One more step](docs/shots/summit.jpg) | ![A step](docs/shots/step.jpg) |
 
 ## How it is made
 
@@ -31,6 +37,10 @@ A 30-second first-person film of a climb along the summit ridge of Everest, as a
 4. **Picture.** `climb.py` renders through a 122° fisheye lens with motion blur in Cycles.
 5. **Weather.** `weather.py` cleans up noise using neighbouring frames, then adds the storm, spindrift, breath, ice on the lens and the camera's tone.
 6. **Sound.** `sound.py` synthesizes wind, breath, steps, rope and heartbeat.
+
+![One frame at four stages](docs/stages.jpg)
+
+The details, with a diagram: [Architecture](docs/ARCHITECTURE.md).
 
 ## Render it
 

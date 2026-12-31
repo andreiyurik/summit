@@ -107,13 +107,13 @@ def encode(shots, first, last, width, name):
     import imageio_ffmpeg
 
     workers = max(1, min(8, (os.cpu_count() or 4) - 2))
-    tool("weather.py", shots, shots + "_final", workers, "redo", SUMMIT_WIDTH=str(width))
+    tool("weather.py", shots, shots + "_final", workers, *([] if os.environ.get("SUMMIT_KEEP") else ["redo"]), SUMMIT_WIDTH=str(width))
     tool("sound.py")
     target, part = RENDERS / f"{name}.mp4", RENDERS / f"{name}.part.mp4"
     count = last - first + 1
     subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-y", "-framerate", "24", "-start_number", str(first), "-i", str(WORK / f"{shots}_final" / "%04d.jpg"),
                     "-ss", str(first / 24), "-t", str(count / 24), "-i", str(WORK / "sound.wav"), "-frames:v", str(count),
-                    "-c:v", "libx264", "-crf", "17", "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", str(part)], check=True)
+                    "-c:v", "libx264", "-crf", "14", "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", str(part)], check=True)
     part.replace(target)
     print("READY", target)
 

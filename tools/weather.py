@@ -258,7 +258,7 @@ def frame(job):
     grain = np.random.default_rng(n).normal(0, 0.012, (H, W, 1))
     img = np.clip(img + grain, 0, 1)
     img *= np.interp(t, [0, 0.25, 29.75, 29.95], [0, 1, 1, 0])
-    cv2.imwrite(str(target), (img[..., ::-1] * 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 95])
+    cv2.imwrite(str(target), (img[..., ::-1] * 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 100, cv2.IMWRITE_JPEG_SAMPLING_FACTOR, cv2.IMWRITE_JPEG_SAMPLING_FACTOR_444])
     return n
 
 
